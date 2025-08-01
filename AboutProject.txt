@@ -1,0 +1,49 @@
+1. settings.py
+
+STATIC_URL = 'static/'
+This defines the base URL path where static files like CSS, JS, 
+and images will be accessed in the browser.
+
+STATICFILES_DIRS = [BASE_DIR / 'static/']
+This tells Django where your custom static files are stored 
+during development.
+
+AUTH_USER_MODEL = 'accounts.CustomUser'
+This line tells Django to use a custom user model (CustomUser) 
+that you’ve defined in the accounts app instead of the default User model.
+
+LOGIN_URL = '/login/'
+If a user tries to access a page that requires login and they aren’t 
+authenticated, Django will redirect them to this path.
+
+
+2. base.html
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+Makes the layout responsive on mobile devices.
+----------
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+
+You can say: “Using Bootstrap lets me build professional-looking layouts 
+quickly, with minimal CSS.”
+-------------
+
+{% include 'navbar.html' %}
+
+You can explain: “Any changes to the navigation bar only need 
+to be done once — in navbar.html.”
+-------------------
+
+<div class="container mt-5">
+  {% block content %}
+  {% endblock %}
+</div>
+
+“This is the heart of each page — different pages inject their own content here by 
+extending this base template.”
